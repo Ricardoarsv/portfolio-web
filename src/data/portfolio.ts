@@ -120,7 +120,7 @@ export const jobs: Job[] = [
     role: 'Software Developer',
     client: { name: 'Qurable', logo: { kind: 'img', src: '/img/logos/qurable.png' } },
     product: { name: 'SKY Plus · SKY Airline', logo: { kind: 'img', src: '/img/logos/sky-airline.svg', dark: '/img/logos/sky-airline-dark.svg' } },
-    start: '2026-09', dates: 'sep 2026 → hoy', place: 'Miami, EE. UU. · remoto', active: true,
+    start: '2026-09', dates: 'sep – nov 2026', place: 'Miami, EE. UU. · remoto', active: false,
     metrics: [
       { value: 'Vue 3', label: 'microfrontends single-spa' },
       { value: 'NestJS', label: 'microservicios, Clean Arch.' },
@@ -410,7 +410,7 @@ export const activity = {
     },
     {
       name: 'GitLab · SKY Airline', handle: 'vía Southteams', url: null,
-      stats: [['55', 'merge requests desde sep 2026'], ['45', 'mergeados'], ['18', 'repos de SKY tocados'], ['446', 'eventos de actividad']],
+      stats: [['55', 'merge requests entre sep y nov 2026'], ['45', 'mergeados'], ['18', 'repos de SKY tocados'], ['446', 'eventos de actividad']],
       bars: [['web-retail', 21], ['sky-app', 6], ['accounts-bl', 6], ['app-accounts', 4], ['app-retail-header', 3]],
     },
     {

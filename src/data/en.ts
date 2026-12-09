@@ -42,7 +42,7 @@ export const en = {
       ],
     },
     southteams: {
-      dates: 'Sep 2026 → now', place: 'Miami, USA · remote', product: 'SKY Plus · SKY Airline',
+      dates: 'Sep – Nov 2026', place: 'Miami, USA · remote', product: 'SKY Plus · SKY Airline',
       metrics: [{ label: 'single-spa microfrontends' }, { label: 'microservices, Clean Arch.' }, { label: 'multi-language content per market' }],
       summary: 'At Qurable, in the Customer Success team that builds and maintains SKY Plus, SKY Airline’s loyalty program: sign-up, authentication, profile, points and benefits on a distributed platform in production.',
       did: [
@@ -259,7 +259,7 @@ export const en = {
   } as Record<string, SkillT>,
   sources: [
     { stats: [['2,786', 'contributions this year'], ['2,199', 'in private work repos'], ['559', 'public commits'], ['48', 'own repositories']] },
-    { handle: 'via Southteams', stats: [['55', 'merge requests since Sep 2026'], ['45', 'merged'], ['18', 'SKY repos touched'], ['446', 'activity events']] },
+    { handle: 'via Southteams', stats: [['55', 'merge requests between Sep and Nov 2026'], ['45', 'merged'], ['18', 'SKY repos touched'], ['446', 'activity events']] },
     { name: 'Work repos', handle: 'Magnar and QDD', stats: [['72', 'PRs at Magnar'], ['521', 'commits in those PRs'], ['404', 'commits in QDD'], ['77%', 'of all QDD commits']] },
   ] as { name?: string; handle?: string; stats: [string, string][] }[],
   shots: {
