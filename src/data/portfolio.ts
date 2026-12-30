@@ -34,8 +34,8 @@ export interface Shot { src: string; alt: string; caption?: string; fit?: 'cover
 
 export interface Project {
   id: string;
-  /** laboral o personal */
-  scope: 'work' | 'personal';
+  /** producto propio en línea, laboral o personal */
+  scope: 'product' | 'work' | 'personal';
   /** empresa o cliente, para los laborales */
   org?: string;
   /** id del trabajo al que pertenece */
@@ -53,6 +53,8 @@ export interface Project {
   /** imagen grande de la ficha; si falta se usa el ícono */
   cover?: string;
   banner: 'icon' | 'cover' | 'paper' | 'glyph';
+  /** grabación real del producto; en la ficha ocupa el lugar de la imagen */
+  video?: { src: string; poster: string; label: string };
   extraIcons?: string[];
   shots?: Shot[];
 }
@@ -187,6 +189,25 @@ export const jobs: Job[] = [
 ];
 
 export const projects: Project[] = [
+  /* ---------------- producto propio ---------------- */
+  {
+    id: 'atelierum', scope: 'product', name: 'Atelierum', kind: 'Producto SaaS', role: 'Creador · en línea desde dic 2026',
+    icon: '/img/proj/atelierum-icon.svg', cover: '/img/shots/atelierum-vestido.webp', color: '#7C2D27', banner: 'cover',
+    video: { src: '/video/atelierum-es.mp4', poster: '/video/atelierum-es.webp', label: 'Las piezas de un vestido se cosen sobre el maniquí, costura por costura, y luego se prueba en cinco telas.' },
+    short: 'Patronaje y costura en 3D, en el navegador',
+    desc: 'Programa de patronaje para diseñadoras y talleres de confección: se traza el patrón con las medidas de la clienta, se cose en 3D para ver cómo sienta y dónde tira, y se saca en papel o DXF para cortar la tela.',
+    did: [
+      'Mesa de dibujo en el navegador: piezas, curvas, pinzas, márgenes, escalado por tallas y acomodo sobre la tela. Imprime a tamaño real en hojas o plóter y exporta DXF.',
+      'Motor en Python que cose las piezas sobre un maniquí con medidas reales y calcula caída, tensión y movimiento. En producción, una costura tardó entre 3,6 y 4,3 segundos.',
+      'Guardado local primero y copia en la nube después: se sigue trabajando sin conexión y se sincroniza al volver.',
+      'Suscripciones con Mercado Pago: avisos firmados que se comprueban con la pasarela, y una revisión cada seis horas en un worker de Cloudflare para que no se pierda ninguna renovación.',
+      'Web y motor en Cloud Run, que se apagan sin uso, con límites por cuenta, alarmas y tope de gasto.',
+      'Galería pública con copias, crédito a cada autora y permiso de uso. En español e inglés, en modo claro y oscuro.',
+      'Más de 450 pruebas en la web y 120 en el motor, y cada entrega se revisa con una diseñadora.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Python', 'FastAPI', 'Firebase', 'Google Cloud', 'Cloudflare Workers', 'Mercado Pago', 'Docker', 'GitHub Actions'],
+    url: 'https://atelierum.rickdev.tech/',
+  },
   /* ---------------- laborales ---------------- */
   {
     id: 'qdd', scope: 'work', job: 'southteams', org: 'Southteams · Qurable', name: 'QDD', kind: 'Tooling IA', role: 'Creador y principal contribuidor (404 de 523 commits)',
@@ -361,6 +382,7 @@ export const skills: SkillBranch[] = [
     id: 'fe', code: 'FE', name: 'Frontend', tools: ['Vue 3', 'React', 'Next.js', 'Astro', 'Expo', 'Three.js', 'single-spa'],
     desc: 'Interfaces web y móviles a escala de organización: microfrontends, sitios multilenguaje y apps nativas.',
     uses: [
+      { ref: 'atelierum', how: 'Mesa de dibujo y maniquí 3D en Next.js, React y Three.js.' },
       { ref: 'southteams', how: 'Microfrontends single-spa con Vue 3 y un monolito en Astro con ButterCMS para SKY Plus.' },
       { ref: 'shelvora', how: 'App Android con React Native (New Architecture) y Expo.' },
       { ref: 'transmaquiobras', how: 'Prototipo de gestión en Next.js 16.' },
@@ -372,6 +394,7 @@ export const skills: SkillBranch[] = [
     id: 'be', code: 'BE', name: 'Backend', tools: ['Node.js', 'NestJS', 'Hono', 'FastAPI', 'Django', 'RabbitMQ', 'Pub/Sub'],
     desc: 'Servicios con contratos claros: microservicios con Clean Architecture, mensajería asíncrona y APIs pequeñas y rápidas.',
     uses: [
+      { ref: 'atelierum', how: 'Motor de costura en FastAPI y suscripciones con avisos firmados.' },
       { ref: 'southteams', how: 'Microservicios NestJS con RabbitMQ en el ecosistema de lealtad.' },
       { ref: 'genie', how: 'Procesamiento event-driven sobre Google Cloud Pub/Sub.' },
       { ref: 'rival', how: 'API en Hono con Drizzle sobre PostgreSQL.' },
@@ -392,6 +415,7 @@ export const skills: SkillBranch[] = [
     id: 'ops', code: 'OPS', name: 'Cloud y DevOps', tools: ['AWS Fargate', 'S3', 'Google Cloud', 'Docker', 'GitHub Actions', 'GitLab CI'],
     desc: 'Llevo lo que construyo hasta producción y lo opero: contenedores, CI/CD y diagnóstico desde logs.',
     uses: [
+      { ref: 'atelierum', how: 'Web y motor en Cloud Run, detrás de Cloudflare, con alarmas y tope de gasto.' },
       { ref: 'magnar', how: 'Corridas en AWS Fargate, diagnóstico con CloudWatch y ECS, CI en GitHub Actions.' },
       { ref: 'gundo', how: 'Dueño del CI/CD en Google Cloud y AWS como Product Owner.' },
       { ref: 'southteams', how: 'Pipelines en GitLab CI y verificación en QA y Stage.' },
@@ -433,6 +457,12 @@ export function usesTool(stack: string[], tool: string): boolean {
 /* ---------- capturas reales (repos y sitios propios) ---------- */
 const shot = (file: string, alt: string, fit?: 'cover' | 'contain'): Shot => ({ src: '/img/shots/' + file + '.webp', alt, caption: alt, fit });
 const SHOTS: Record<string, Shot[]> = {
+  atelierum: [
+    shot('atelierum-tension', 'Mapa de tensión: en rojo, donde la tela tira.'),
+    shot('atelierum-mesa', 'La mesa de dibujo, con cada punto en centímetros.'),
+    shot('atelierum-tallas', 'Las tallas encajadas, cada una de un color.'),
+    shot('atelierum-corte', 'La mesa de corte: cuánta tela hay que comprar.'),
+  ],
   qdd: [
     shot('qdd-sky-presentacion-portada', 'QDD Sky: capa operativa para agentes de IA del equipo.'),
     shot('qdd-sky-presentacion-componentes', 'Qué contiene QDD: reglas, skills, agentes, scripts y workflows.'),

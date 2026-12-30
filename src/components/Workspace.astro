@@ -17,7 +17,7 @@ const fmt = (m: { value: number | string; suffix?: string; decimals?: number }) 
 const first = { job: jobs[0].id, proj: projects[0].id };
 const cvMain = lang === 'es' ? profile.cv.es : profile.cv.en;
 const cvOther = lang === 'es' ? profile.cv.en : profile.cv.es;
-const groups = [['work', t.work], ['personal', t.personal]] as const;
+const groups = [['product', t.ownGroup], ['work', t.work], ['personal', t.personal]] as const;
 ---
 <Base lang={lang} title={t.title} description={t.description} ogLocale={t.ogLocale}>
   <a class="skip-link" href="#p-exp">{t.skip}</a>
@@ -180,7 +180,8 @@ const groups = [['work', t.work], ['personal', t.personal]] as const;
                 <li class="group" aria-hidden="true">{label}</li>
                 {projects.filter((p) => p.scope === scope).map((p) => (
                   <li>
-                    <button type="button" data-proj={p.id} aria-pressed={p.id === first.proj ? 'true' : 'false'} aria-controls={`proj-${p.id}`}>
+                    <button type="button" class:list={{ star: p.scope === 'product' }} data-proj={p.id} aria-pressed={p.id === first.proj ? 'true' : 'false'} aria-controls={`proj-${p.id}`}>
+                      {p.scope === 'product' && p.cover && <img class="starshot" src={p.cover} alt="" width="1200" height="432" loading="lazy" />}
                       <span class:list={['ic', { paper: p.banner === 'paper' }]}>{p.icon ? <img src={p.icon} alt="" loading="lazy" /> : '>_'}</span>
                       <span><b>{p.name}</b><small>{p.org ? `${p.org} · ` : ''}{p.short}</small></span>
                     </button>
@@ -192,7 +193,8 @@ const groups = [['work', t.work], ['personal', t.personal]] as const;
           <div class="full">
             {projects.map((p) => (
               <article class="pdetail" id={`proj-${p.id}`} data-pdetail={p.id} hidden={p.id !== first.proj}>
-                {p.banner === 'cover' && <div class="banner cover"><img src={p.cover ?? p.icon!} alt="" loading="lazy" /></div>}
+                {p.video && <video class="film" src={p.video.src} poster={p.video.poster} aria-label={p.video.label} width="1440" height="518" controls muted loop playsinline preload="none" />}
+                {p.banner === 'cover' && !p.video && <div class="banner cover"><img src={p.cover ?? p.icon!} alt="" loading="lazy" /></div>}
                 {p.banner === 'paper' && <div class="banner paper"><img src={p.cover ?? p.icon!} alt="" loading="lazy" /></div>}
                 {p.banner === 'icon' && (
                   <div class="banner" style={`background:radial-gradient(circle at 50% 130%,${p.color}66,transparent 70%),var(--paper)`}>
@@ -201,8 +203,9 @@ const groups = [['work', t.work], ['personal', t.personal]] as const;
                   </div>
                 )}
                 {p.banner === 'glyph' && <div class="banner" style="background:var(--paper)"><span class="glyph">&gt;_ 38 · 11</span></div>}
-                <div><span class="label">{p.scope === 'work' ? t.workOne : t.personalOne} · {p.kind.toUpperCase()} · {p.role.toUpperCase()}</span><h3>{p.name}</h3>{p.org && <div class="sub" style="font-size:13px;color:var(--muted);margin-top:2px">{p.org}</div>}</div>
+                <div><span class="label">{p.scope === 'product' ? t.productOne : p.scope === 'work' ? t.workOne : t.personalOne} · {p.kind.toUpperCase()} · {p.role.toUpperCase()}</span><h3>{p.name}</h3>{p.org && <div class="sub" style="font-size:13px;color:var(--muted);margin-top:2px">{p.org}</div>}</div>
                 <p class="lead">{p.desc}</p>
+                {p.scope === 'product' && p.url && <a class="btn dark" style="align-self:flex-start" href={p.url} target="_blank" rel="noopener">{t.visit} {p.name} ↗</a>}
                 <div class="label">{t.did}</div>
                 <ol class="did">{p.did.map((d) => <li>{d}</li>)}</ol>
                 {p.shots && p.shots.length > 0 && (
@@ -213,7 +216,7 @@ const groups = [['work', t.work], ['personal', t.personal]] as const;
                   </div>
                 )}
                 <ul class="chips">{p.stack.map((s) => <li class="chip" data-tool={s}>{s}</li>)}</ul>
-                {p.url && <a class="btn dark" style="align-self:flex-start" href={p.url} target="_blank" rel="noopener">{t.visit} {p.name} ↗</a>}
+                {p.scope !== 'product' && p.url && <a class="btn dark" style="align-self:flex-start" href={p.url} target="_blank" rel="noopener">{t.visit} {p.name} ↗</a>}
               </article>
             ))}
           </div>
