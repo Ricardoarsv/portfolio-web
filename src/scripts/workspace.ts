@@ -144,6 +144,7 @@ function layout(id: string | null) {
     b.setAttribute('aria-pressed', String(on));
   });
   requestAnimationFrame(placeCursor);
+  requestAnimationFrame(playFilm);
 }
 function focusPane(id: string) {
   const next = focused === id ? null : id;
@@ -186,11 +187,18 @@ $$('[data-job]').forEach((b) => b.addEventListener('click', () => {
 function showProj(id: string) {
   $$('[data-proj]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.proj === id)));
   $$('[data-pdetail]').forEach((d) => { const on = d.dataset.pdetail === id; d.hidden = !on; if (on) stagger(d); });
+  playFilm();
+}
+/* el video solo corre mientras se ve su ficha, y nunca solo si se pidió menos movimiento */
+function playFilm() {
+  $$<HTMLVideoElement>('.film').forEach((v) => { if (!reduce && focused === 'proj' && v.offsetParent) v.play().catch(() => {}); else v.pause(); });
 }
 $$('[data-proj]').forEach((b) => b.addEventListener('click', () => {
   showProj(b.dataset.proj!);
   track('select_project', { project: b.dataset.proj });
   if (focused !== 'proj') focusPane('proj');
+  /* en pantallas angostas la ficha queda debajo de la lista */
+  if (window.innerWidth <= 900) document.getElementById('proj-' + b.dataset.proj)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }));
 
 /* desde una empresa, abrir uno de sus proyectos */

@@ -2,7 +2,7 @@
    Only text is translated here; structure, images and figures stay in one place. */
 
 type JobT = { role?: string; roleNote?: string; dates?: string; place?: string; summary?: string; did?: string[]; metrics?: { label: string; suffix?: string }[]; client?: string; product?: string };
-type ProjT = { org?: string; name?: string; kind?: string; role?: string; short?: string; desc?: string; did?: string[] };
+type ProjT = { org?: string; name?: string; kind?: string; role?: string; short?: string; desc?: string; did?: string[]; cover?: string; video?: { src: string; poster: string; label: string } };
 type SkillT = { code?: string; name?: string; desc?: string; uses?: Record<string, string> };
 
 export const en = {
@@ -81,6 +81,22 @@ export const en = {
     },
   } as Record<string, JobT>,
   projects: {
+    atelierum: {
+      kind: 'SaaS product', role: 'Creator · live since Dec 2026',
+      cover: '/video/atelierum-en.webp',
+      video: { src: '/video/atelierum-en.mp4', poster: '/video/atelierum-en.webp', label: 'The pieces of a dress are sewn on the dress form, seam by seam, and then tried in five fabrics.' },
+      short: 'Pattern making and 3D sewing, in the browser',
+      desc: 'Pattern-making software for designers and sewing workshops: draft the pattern to the client’s measurements, sew it in 3D to see how it fits and where it pulls, and take it to paper or DXF to cut the fabric.',
+      did: [
+        'A drafting table in the browser: pieces, curves, darts, seam allowances, grading by size and layout on the fabric. It prints at full scale on sheets or a plotter and exports DXF.',
+        'A Python engine that sews the pieces on a dress form with real measurements and works out drape, tension and movement. In production, one sewing took between 3.6 and 4.3 seconds.',
+        'Saves locally first and to the cloud after: work goes on offline and syncs when the connection is back.',
+        'Subscriptions with Mercado Pago: signed notices checked against the gateway, and a review every six hours in a Cloudflare worker so no renewal is missed.',
+        'Web and engine on Cloud Run, scaling to zero, with limits per account, alarms and a spending cap.',
+        'A public gallery with copies, credit to each author and a usage permission. In Spanish and English, light and dark.',
+        'More than 450 tests on the web and 120 on the engine, and every delivery is reviewed with a fashion designer.',
+      ],
+    },
     qdd: {
       kind: 'AI tooling', role: 'Creator and main contributor (404 of 523 commits)',
       short: 'Agent operating layer for the SKY team',
@@ -223,6 +239,7 @@ export const en = {
     fe: {
       desc: 'Web and mobile interfaces at organization scale: microfrontends, multi-language sites and native apps.',
       uses: {
+        atelierum: 'A drafting table and a 3D dress form in Next.js, React and Three.js.',
         southteams: 'single-spa microfrontends with Vue 3 and an Astro monolith with ButterCMS for SKY Plus.',
         shelvora: 'Android app with React Native (New Architecture) and Expo.',
         transmaquiobras: 'Management prototype in Next.js 16.',
@@ -233,6 +250,7 @@ export const en = {
     be: {
       desc: 'Services with clear contracts: microservices with Clean Architecture, async messaging and small, fast APIs.',
       uses: {
+        atelierum: 'A sewing engine in FastAPI and subscriptions with signed notices.',
         southteams: 'NestJS microservices with RabbitMQ in the loyalty ecosystem.',
         genie: 'Event-driven processing on Google Cloud Pub/Sub.',
         rival: 'Hono API with Drizzle on PostgreSQL.',
@@ -251,6 +269,7 @@ export const en = {
     ops: {
       name: 'Cloud and DevOps', desc: 'I take what I build to production and run it: containers, CI/CD and diagnosis from logs.',
       uses: {
+        atelierum: 'Web and engine on Cloud Run, behind Cloudflare, with alarms and a spending cap.',
         magnar: 'Runs on AWS Fargate, diagnosis with CloudWatch and ECS, CI on GitHub Actions.',
         gundo: 'Owner of CI/CD on Google Cloud and AWS as Product Owner.',
         southteams: 'GitLab CI pipelines and verification in QA and Stage.',
@@ -263,6 +282,10 @@ export const en = {
     { name: 'Work repos', handle: 'Magnar and QDD', stats: [['72', 'PRs at Magnar'], ['521', 'commits in those PRs'], ['404', 'commits in QDD'], ['77%', 'of all QDD commits']] },
   ] as { name?: string; handle?: string; stats: [string, string][] }[],
   shots: {
+    'atelierum-tension': 'Tension map: in red, where the fabric pulls.',
+    'atelierum-mesa': 'The drafting table, with every point in centimetres.',
+    'atelierum-tallas': 'The sizes nested, each in its own colour.',
+    'atelierum-corte': 'The cutting table: how much fabric to buy.',
     'qdd-sky-presentacion-portada': 'QDD Sky: an operating layer for the team’s AI agents.',
     'qdd-sky-presentacion-componentes': 'What QDD contains: rules, skills, agents, scripts and workflows.',
     'qdd-sky-presentacion-workflow': 'A ticket run through six stages.',
