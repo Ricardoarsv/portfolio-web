@@ -191,7 +191,7 @@ export const jobs: Job[] = [
 export const projects: Project[] = [
   /* ---------------- producto propio ---------------- */
   {
-    id: 'atelierum', scope: 'product', name: 'Atelierum', kind: 'Producto SaaS', role: 'Creador · en línea desde dic 2026',
+    id: 'atelierum', scope: 'product', name: 'Canesú', kind: 'Producto SaaS', role: 'Creador · en línea desde dic 2026',
     icon: '/img/proj/atelierum-icon.svg', cover: '/img/shots/atelierum-vestido.webp', color: '#7C2D27', banner: 'cover',
     video: { src: '/video/atelierum-es.mp4', poster: '/video/atelierum-es.webp', label: 'Las piezas de un vestido se cosen sobre el maniquí, costura por costura, y luego se prueba en cinco telas.' },
     short: 'Patronaje y costura en 3D, en el navegador',
@@ -206,7 +206,7 @@ export const projects: Project[] = [
       'Más de 450 pruebas en la web y 120 en el motor, y cada entrega se revisa con una diseñadora.',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Three.js', 'Python', 'FastAPI', 'Firebase', 'Google Cloud', 'Cloudflare Workers', 'Mercado Pago', 'Docker', 'GitHub Actions'],
-    url: 'https://atelierum.rickdev.tech/',
+    url: 'https://canesu.com/',
   },
   /* ---------------- laborales ---------------- */
   {
