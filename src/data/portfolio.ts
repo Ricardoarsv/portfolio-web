@@ -192,7 +192,7 @@ export const projects: Project[] = [
   /* ---------------- producto propio ---------------- */
   {
     id: 'atelierum', scope: 'product', name: 'Canesú', kind: 'Producto SaaS', role: 'Creador · en línea desde dic 2026',
-    icon: '/img/proj/atelierum-icon.svg', cover: '/img/shots/atelierum-vestido.webp', color: '#7C2D27', banner: 'cover',
+    icon: '/img/proj/canesu-icon.svg', cover: '/img/shots/atelierum-vestido.webp', color: '#7C2D27', banner: 'cover',
     video: { src: '/video/atelierum-es.mp4', poster: '/video/atelierum-es.webp', label: 'Las piezas de un vestido se cosen sobre el maniquí, costura por costura, y luego se prueba en cinco telas.' },
     short: 'Patronaje y costura en 3D, en el navegador',
     desc: 'Programa de patronaje para diseñadoras y talleres de confección: se traza el patrón con las medidas de la clienta, se cose en 3D para ver cómo sienta y dónde tira, y se saca en papel o DXF para cortar la tela.',
